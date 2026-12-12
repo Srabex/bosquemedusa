@@ -133,23 +133,53 @@
     const d = ctx.getImageData(0, 0, W, H).data;
     lineMask = new Uint8Array(W * H);
     for (let i = 0; i < W * H; i++) lineMask[i] = d[i * 4] < 128 ? 1 : 0;
-    // Etiqueta cada espacio en blanco una sola vez; después pintar es instantáneo
+    // Cierra huecos chicos entre líneas (radio 2 px) para que el color no se escape
+    // del cielo al bosque. Se etiqueta cada espacio una sola vez; después pintar es instantáneo.
+    const R = 2, wall = new Uint8Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (!lineMask[y * W + x]) continue;
+      for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+        if (dx * dx + dy * dy > R * R + 1) continue;
+        const xx = x + dx, yy = y + dy;
+        if (xx >= 0 && xx < W && yy >= 0 && yy < H) wall[yy * W + xx] = 1;
+      }
+    }
     labels = new Int32Array(W * H).fill(-1);
     let n = 0;
     const stack = new Int32Array(W * H);
-    for (let s = 0; s < W * H; s++) {
-      if (lineMask[s] || labels[s] !== -1) continue;
-      let top = 0; stack[top++] = s; labels[s] = n;
-      while (top) {
-        const p = stack[--top], x = p % W;
+    const grow = (seedTest) => {
+      for (let s = 0; s < W * H; s++) {
+        if (!seedTest(s) || labels[s] !== -1) continue;
+        let top = 0; stack[top++] = s; labels[s] = n;
+        while (top) {
+          const p = stack[--top], x = p % W;
+          const nb = [x > 0 ? p - 1 : -1, x < W - 1 ? p + 1 : -1, p - W, p + W];
+          for (const q of nb) {
+            if (q < 0 || q >= W * H || !seedTest(q) || labels[q] !== -1) continue;
+            labels[q] = n; stack[top++] = q;
+          }
+        }
+        n++;
+      }
+    };
+    grow(p => !wall[p]);
+    // Los pixeles blancos pegados a las líneas toman la región más cercana
+    let queue = [];
+    for (let p = 0; p < W * H; p++) if (labels[p] !== -1) queue.push(p);
+    while (queue.length) {
+      const nextQ = [];
+      for (const p of queue) {
+        const x = p % W;
         const nb = [x > 0 ? p - 1 : -1, x < W - 1 ? p + 1 : -1, p - W, p + W];
         for (const q of nb) {
           if (q < 0 || q >= W * H || lineMask[q] || labels[q] !== -1) continue;
-          labels[q] = n; stack[top++] = q;
+          labels[q] = labels[p]; nextQ.push(q);
         }
       }
-      n++;
+      queue = nextQ;
     }
+    // Espacios muy chiquitos que quedaron sin región: su propia región
+    grow(p => !lineMask[p]);
     regionColor = new Array(n).fill(null);
     frame = ctx.createImageData(W, H);
     render();
