@@ -6,13 +6,19 @@ Sitio de la marca propia de libros para colorear de Sebas (Amazon KDP). Medu, El
 - Sitio estático en `public/` (HTML, CSS y JS sin compilación ni npm) servido por un Worker de Cloudflare (`worker/index.js`).
 - Cloudflare Workers: build command vacío, deploy `npx wrangler deploy`, producción en `main`.
 - Bilingüe EN/ES en el mismo `index.html`: los textos viven en `public/app.js` (objeto `T`); el idioma sale de `?lang=`, de lo guardado o del idioma del navegador.
-- "Colorea aquí": `public/img/colorea-32.png` (línea negra binarizada 900x1200). Al cargar, `app.js` etiqueta cada espacio en blanco y pinta por región; deshacer guarda (región, color anterior).
-- Página gratis: el formulario manda `POST /api/suscribir`; el Worker guarda el correo en D1 (`suscriptores`, se crea sola) solo si existe el binding `DB`. Sin base de datos el sitio funciona igual y entrega el PDF (`public/descargas/bosque-medusa-pagina-gratis.pdf`).
+- "Colorea aquí": `public/img/colorea-32.png` (línea negra binarizada 900x1200). Al cargar, `app.js` engorda las líneas 2 px para cerrar huecos (que el cielo no se escape al bosque), etiqueta cada espacio y reparte los pixeles pegados a las líneas a la región más cercana; deshacer guarda (región, color anterior).
+- Página gratis: el formulario manda `POST /api/suscribir`. El Worker guarda el correo en D1 `bosquemedusa` (ID dc947970-33f1-4f11-9844-7e931cf9acc5, tabla `suscriptores` que se crea sola) y, si existe el secret `RESEND_API_KEY`, manda la página por correo **solo la primera vez** que se registra ese correo (antispam). Remitente `Bosque Medusa <medu@bosquemedusa.com>` (cuenta de Resend propia de Bosque Medusa; medu@ llega al Gmail de Sebas por Email Routing). La respuesta trae `enviado` y la página cambia el mensaje según eso. Siempre entrega el PDF en pantalla (`public/descargas/bosque-medusa-pagina-gratis.pdf`).
+- Ver correos: D1 → bosquemedusa → Console → `SELECT * FROM suscriptores;`
+- Imagen principal: `img/hero-libro.webp` (EN) y `img/hero-libro-es.webp` (ES), cambia con el idioma vía `data-src-es`. Es foto de producto de Gemini y debe ser honesta: portada real + libro abierto con reverso en blanco (el libro es de un solo lado y sin páginas a color).
+- "Un paseo por el bosque": 8 páginas finales (09, 14, 19, 22, 29, 34, 37, 39) en 600x800 desde las páginas procesadas del libro.
+- Logo del encabezado: `img/logo-medusa.webp` (medusa mitad coloreada / mitad línea, sin fondo). Favicon e íconos (`favicon-32.png`, `favicon.ico`, `apple-touch-icon.png`, `icon-192/512.png`): la misma medusa sobre azul noche #1E2244. Originales en la carpeta local `BosqueMedusa/icono.png` y `BosqueMedusa/Marca/`.
 - Imagen para compartir: `public/og.jpg`, fuente en `diseno/og.html` (captura 1200x630).
 - Tipografía: Alegreya + Alegreya Sans (OFL), subconjuntos woff2 en `public/fonts/`.
 
+## Estado (11 dic 2026)
+- En vivo en bosquemedusa.com (+ www → 301 al principal), D1 conectada y guardando correos, envío por Resend probado.
+
 ## Pendiente
-- Crear la base D1 `bosquemedusa`, poner su ID en `wrangler.jsonc` (descomentar `d1_databases`).
-- Custom domain bosquemedusa.com + www en el Worker.
 - Botón de Amazon cuando el libro esté publicado (hoy dice "muy pronto").
-- Depurador de Facebook al publicar.
+- Rehacer `og.jpg` con la imagen nueva (hoy usa la Medu vieja) y pasar el depurador de Facebook.
+- Más adelante: correo de aviso a la lista cuando salga el libro.
