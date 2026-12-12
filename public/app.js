@@ -1,0 +1,233 @@
+(() => {
+  "use strict";
+
+  // ---------- Idioma ----------
+  const T = {
+    en: {
+      skip: "Skip to content", nav_free: "Free page",
+      hero_lead: "A coloring book about a forest where jellyfish float between giant mushrooms, palm trees and fireflies.",
+      hero_detail: "45 original illustrations, one per page, printed on one side so your markers never ruin the next drawing.",
+      hero_try: "Color a page here", hero_free: "Get a free printable page", hero_soon: "Book 1 arrives on Amazon soon.",
+      try_title: "Color a page right here",
+      try_text: "Pick a color and tap any space in the drawing. This is page 32 of the book: Medu releasing the last jellyfish lantern.",
+      palette_label: "Colors", undo: "Undo", reset: "Start over", save: "Save my page",
+      inside_title: "A walk through the forest",
+      inside_text: "The book follows Medu through five places, from the entrance of the forest to its ancient heart.",
+      z1: "The entrance", z3: "The mushroom kingdom", z4: "The forest at night", z5: "The heart of the forest",
+      a1: "Medu following a path of stepping stones between giant mushrooms",
+      a2: "Medu meeting Lumo for the first time",
+      a3: "A village of mushroom houses seen from above",
+      a4: "Medu shopping at a tiny mushroom market run by gnomes",
+      a5: "Medu and an owl watching the full moon from a branch",
+      a6: "Medu sleeping in a burrow with a family of foxes",
+      a7: "The great ancient tree with tiny doors in its roots",
+      a8: "Medu touching a spiral portal made of vines and stars",
+      cast_title: "Who lives here",
+      sabio: "Guards the forest and knows every story in it.",
+      medu: "The spirit of the Bosque Medusa. She never touches the ground.",
+      lumo: "A little explorer who never goes anywhere without his lantern.",
+      free_title: "Print a free page",
+      free_text: "Leave your email and download the lanterns page as a printable PDF, letter size. We will also tell you the day the book lands on Amazon.",
+      email_label: "Your email", email_ph: "you@email.com", free_btn: "Send me the page",
+      download: "Download the PDF",
+      ok: "Done! Your page is ready.", bad_email: "Check your email address: it needs an @ and a domain, like name@gmail.com.",
+      footer: "Original illustrations. Made in Chihuahua, México.",
+      title: "Bosque Medusa · A Magical Jellyfish Forest Coloring Book",
+      file: "bosque-medusa-my-page.png",
+      colors: ["Jellyfish aqua", "Lavender", "Moss green", "Blush pink", "Sunlight", "Night blue", "Coral", "Peach skin", "Eraser"]
+    },
+    es: {
+      skip: "Ir al contenido", nav_free: "Página gratis",
+      hero_lead: "Un libro para colorear sobre un bosque donde las medusas flotan entre hongos gigantes, palmeras y luciérnagas.",
+      hero_detail: "45 ilustraciones originales, una por hoja e impresas de un solo lado para que tus plumones nunca arruinen el siguiente dibujo.",
+      hero_try: "Colorea una página aquí", hero_free: "Descarga una página gratis", hero_soon: "El Libro 1 llega muy pronto a Amazon.",
+      try_title: "Colorea una página aquí mismo",
+      try_text: "Elige un color y toca cualquier espacio del dibujo. Es la página 32 del libro: Medu suelta la última linterna de medusa.",
+      palette_label: "Colores", undo: "Deshacer", reset: "Empezar de nuevo", save: "Guardar mi página",
+      inside_title: "Un paseo por el bosque",
+      inside_text: "El libro sigue a Medu por cinco lugares, desde la entrada del bosque hasta su antiguo corazón.",
+      z1: "La entrada", z3: "El reino de los hongos", z4: "El bosque de noche", z5: "El corazón del bosque",
+      a1: "Medu sigue un camino de piedras entre hongos gigantes",
+      a2: "Medu conoce a Lumo por primera vez",
+      a3: "Una aldea de casas de hongo vista desde arriba",
+      a4: "Medu de compras en un mercadito de hongos atendido por gnomos",
+      a5: "Medu y un búho miran la luna llena desde una rama",
+      a6: "Medu duerme en una madriguera con una familia de zorros",
+      a7: "El gran árbol antiguo con puertitas en las raíces",
+      a8: "Medu toca un portal de espiral hecho de enredaderas y estrellas",
+      cast_title: "Quién vive aquí",
+      sabio: "Cuida el bosque y conoce todas sus historias.",
+      medu: "El espíritu del Bosque Medusa. Nunca toca el suelo.",
+      lumo: "Un pequeño explorador que no va a ningún lado sin su linterna.",
+      free_title: "Imprime una página gratis",
+      free_text: "Deja tu correo y descarga la página de las linternas en PDF tamaño carta, lista para imprimir. También te avisamos el día que el libro llegue a Amazon.",
+      email_label: "Tu correo", email_ph: "tu@correo.com", free_btn: "Envíame la página",
+      download: "Descargar el PDF",
+      ok: "¡Listo! Tu página está lista.", bad_email: "Revisa tu correo: necesita una @ y un dominio, como nombre@gmail.com.",
+      footer: "Ilustraciones originales. Hecho en Chihuahua, México.",
+      title: "Bosque Medusa · Libro para colorear del bosque mágico de las medusas",
+      file: "bosque-medusa-mi-pagina.png",
+      colors: ["Aqua medusa", "Lavanda", "Verde musgo", "Rosa", "Sol", "Azul noche", "Coral", "Durazno", "Borrador"]
+    }
+  };
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } }
+  };
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  let lang = fromUrl || store.get("bm-lang") || ((navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en");
+  if (!T[lang]) lang = "en";
+
+  function applyLang(l) {
+    lang = l;
+    const t = T[l];
+    document.documentElement.lang = l;
+    document.title = t.title;
+    document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (t[k]) el.textContent = t[k]; });
+    document.querySelectorAll("[data-i18n-alt]").forEach(el => { const k = el.dataset.i18nAlt; if (t[k]) el.alt = t[k]; });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => { const k = el.dataset.i18nPh; if (t[k]) el.placeholder = t[k]; });
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => { const k = el.dataset.i18nAria; if (t[k]) el.setAttribute("aria-label", t[k]); });
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+    document.querySelectorAll(".swatch").forEach((s, i) => s.setAttribute("aria-label", t.colors[i]));
+    store.set("bm-lang", l);
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+
+  // ---------- Colorear ----------
+  const COLORS = ["#4FC3C9", "#A58BD8", "#7BA05B", "#F29BB4", "#F2C14E", "#4A6FB3", "#F28C6B", "#F6D5C0", "#FFFFFF"];
+  const palette = document.querySelector(".palette");
+  let current = 0;
+  COLORS.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "swatch";
+    b.style.background = c;
+    b.setAttribute("role", "radio");
+    b.setAttribute("aria-checked", String(i === 0));
+    b.addEventListener("click", () => {
+      current = i;
+      palette.querySelectorAll(".swatch").forEach((s, j) => s.setAttribute("aria-checked", String(j === i)));
+    });
+    palette.appendChild(b);
+  });
+  applyLang(lang);
+
+  const canvas = document.getElementById("lienzo");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const W = canvas.width, H = canvas.height;
+  let lineMask, labels, regionColor, frame;
+  const history = [];
+
+  const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+
+  const img = new Image();
+  img.src = "/img/colorea-32.png";
+  img.onload = () => {
+    ctx.drawImage(img, 0, 0, W, H);
+    const d = ctx.getImageData(0, 0, W, H).data;
+    lineMask = new Uint8Array(W * H);
+    for (let i = 0; i < W * H; i++) lineMask[i] = d[i * 4] < 128 ? 1 : 0;
+    // Etiqueta cada espacio en blanco una sola vez; después pintar es instantáneo
+    labels = new Int32Array(W * H).fill(-1);
+    let n = 0;
+    const stack = new Int32Array(W * H);
+    for (let s = 0; s < W * H; s++) {
+      if (lineMask[s] || labels[s] !== -1) continue;
+      let top = 0; stack[top++] = s; labels[s] = n;
+      while (top) {
+        const p = stack[--top], x = p % W;
+        const nb = [x > 0 ? p - 1 : -1, x < W - 1 ? p + 1 : -1, p - W, p + W];
+        for (const q of nb) {
+          if (q < 0 || q >= W * H || lineMask[q] || labels[q] !== -1) continue;
+          labels[q] = n; stack[top++] = q;
+        }
+      }
+      n++;
+    }
+    regionColor = new Array(n).fill(null);
+    frame = ctx.createImageData(W, H);
+    render();
+  };
+
+  function render() {
+    const out = frame.data;
+    for (let i = 0; i < W * H; i++) {
+      const o = i * 4;
+      if (lineMask[i]) { out[o] = 34; out[o + 1] = 31; out[o + 2] = 51; }
+      else {
+        const c = regionColor[labels[i]];
+        if (c) { out[o] = c[0]; out[o + 1] = c[1]; out[o + 2] = c[2]; }
+        else { out[o] = 255; out[o + 1] = 255; out[o + 2] = 255; }
+      }
+      out[o + 3] = 255;
+    }
+    ctx.putImageData(frame, 0, 0);
+  }
+
+  canvas.addEventListener("click", e => {
+    if (!labels) return;
+    const r = canvas.getBoundingClientRect();
+    let x = Math.floor((e.clientX - r.left) * W / r.width);
+    let y = Math.floor((e.clientY - r.top) * H / r.height);
+    // si tocó justo una línea, busca el espacio más cercano
+    let p = y * W + x;
+    if (lineMask[p]) {
+      let found = -1;
+      for (let d = 1; d < 6 && found < 0; d++)
+        for (const [dx, dy] of [[d, 0], [-d, 0], [0, d], [0, -d]]) {
+          const q = (y + dy) * W + (x + dx);
+          if (q >= 0 && q < W * H && !lineMask[q]) { found = q; break; }
+        }
+      if (found < 0) return;
+      p = found;
+    }
+    const l = labels[p];
+    const next = COLORS[current] === "#FFFFFF" ? null : hex(COLORS[current]);
+    history.push([l, regionColor[l]]);
+    if (history.length > 200) history.shift();
+    regionColor[l] = next;
+    render();
+  });
+
+  document.getElementById("deshacer").addEventListener("click", () => {
+    const h = history.pop();
+    if (!h) return;
+    regionColor[h[0]] = h[1];
+    render();
+  });
+  document.getElementById("borrar").addEventListener("click", () => {
+    if (!regionColor) return;
+    regionColor.fill(null);
+    history.length = 0;
+    render();
+  });
+  document.getElementById("descargar").addEventListener("click", () => {
+    canvas.toBlob(b => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(b);
+      a.download = T[lang].file;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }, "image/png");
+  });
+
+  // ---------- Página gratis ----------
+  const form = document.getElementById("form-gratis");
+  const msg = document.getElementById("form-msg");
+  const link = document.getElementById("link-pdf");
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      msg.textContent = T[lang].bad_email; msg.className = "form-msg error"; form.email.focus(); return;
+    }
+    msg.className = "form-msg";
+    try {
+      await fetch("/api/suscribir", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, lang }) });
+    } catch { /* si falla el registro, igual entregamos la página */ }
+    msg.textContent = T[lang].ok;
+    link.hidden = false;
+    link.focus();
+  });
+})();

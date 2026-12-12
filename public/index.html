@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bosque Medusa · A Magical Jellyfish Forest Coloring Book</title>
+<meta name="description" content="Original coloring book with 45 hand-picked illustrations: Medu the jellyfish spirit, giant mushrooms, a palm-tree oasis and a forest full of magic. Color a free page today.">
+<link rel="canonical" href="https://bosquemedusa.com/">
+<meta name="theme-color" content="#221F33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bosquemedusa.com/">
+<meta property="og:title" content="Bosque Medusa · Coloring book">
+<meta property="og:description" content="Enter the jellyfish forest. Color a free page right now.">
+<meta property="og:image" content="https://bosquemedusa.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Medu, the jellyfish spirit, half colored in a mushroom forest">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bosquemedusa.com/og.jpg">
+<link rel="preload" href="/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Bosque Medusa">
+    <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30c0-14 11-22 24-22s24 8 24 22c0 2-2 3-4 3H12c-2 0-4-1-4-3Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M18 34c0 8-4 12-2 20M27 34c0 9 3 13 1 22M37 34c0 9-3 13-1 22M46 34c0 8 4 12 2 20" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="21" r="2.5" fill="currentColor"/><circle cx="36" cy="17" r="2" fill="currentColor"/></svg>
+    <span>Bosque Medusa</span>
+  </a>
+  <nav class="top-nav">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+    <a class="btn btn-small" href="#gratis" data-i18n="nav_free">Free page</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Bosque Medusa</h1>
+      <p class="hero-lead" data-i18n="hero_lead">A coloring book about a forest where jellyfish float between giant mushrooms, palm trees and fireflies.</p>
+      <p class="hero-detail" data-i18n="hero_detail">45 original illustrations, one per page, printed on one side so your markers never ruin the next drawing.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#colorea" data-i18n="hero_try">Color a page here</a>
+        <a class="btn btn-ghost" href="#gratis" data-i18n="hero_free">Get a free printable page</a>
+      </div>
+      <p class="soon" data-i18n="hero_soon">Book 1 arrives on Amazon soon.</p>
+    </div>
+    <figure class="hero-page">
+      <img src="/img/hero-medu.webp" width="900" height="1200" alt="Medu, the jellyfish spirit, floating in a mushroom forest. Half of the page is colored with markers and the rest is still black line art." fetchpriority="high">
+    </figure>
+  </section>
+
+  <section class="try" id="colorea" aria-labelledby="try-title">
+    <div class="try-head">
+      <h2 id="try-title" data-i18n="try_title">Color a page right here</h2>
+      <p data-i18n="try_text">Pick a color and tap any space in the drawing. This is page 32 of the book: Medu releasing the last jellyfish lantern.</p>
+    </div>
+    <div class="try-board">
+      <div class="canvas-wrap">
+        <canvas id="lienzo" width="900" height="1200" aria-label="Coloring page: Medu releasing jellyfish lanterns" role="img"></canvas>
+      </div>
+      <div class="tools">
+        <div class="palette" role="radiogroup" aria-label="Colors" data-i18n-aria="palette_label"></div>
+        <div class="tool-buttons">
+          <button type="button" class="btn btn-ghost btn-small" id="deshacer" data-i18n="undo">Undo</button>
+          <button type="button" class="btn btn-ghost btn-small" id="borrar" data-i18n="reset">Start over</button>
+          <button type="button" class="btn btn-small" id="descargar" data-i18n="save">Save my page</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="inside" aria-labelledby="inside-title">
+    <h2 id="inside-title" data-i18n="inside_title">A walk through the forest</h2>
+    <p class="section-lead" data-i18n="inside_text">The book follows Medu through five places, from the entrance of the forest to its ancient heart.</p>
+    <ol class="zones">
+      <li><span class="zone-name" data-i18n="z1">The entrance</span><img src="/img/pag-03-camino.webp" width="600" height="800" loading="lazy" alt="" data-i18n-alt="a1"></li>
+      <li><span class="zone-name" data-i18n="z1">The entrance</span><img src="/img/pag-09-conoce-lumo.webp" width="600" height="800" loading="lazy" alt="" data-i18n-alt="a2"></li>
+      <li><span class="zone-name" data-i18n="z3">The mushroom kingdom</span><img src="/img/pag-19-aldea-hongos.webp" width="600" height="800" loading="lazy" alt="" data-i18n-alt="a3"></li>
+      <li><span class="zone-name" data-i18n="z3">The mushroom kingdom</span><img src="/img/pag-22-mercado.webp" width="600" height="800" loading="lazy" alt="" data-i18n-alt="a4"></li>
+      <li><span class="zone-name" data-i18n="z4">The forest at night</span><img src="/img/pag-29-buho-luna.webp" width="600" height="800" loading="lazy" alt="" data-i18n-alt="a5"></li>
+      <li><span class="zone-name" data-i18n="z4">The forest at night</span><img src="/img/pag-34-zorros.webp" width="600" height="800" loading="lazy" alt="" data-i18n-alt="a6"></li>
+      <li><span class="zone-name" data-i18n="z5">The heart of the forest</span><img src="/img/pag-37-arbol-antiguo.webp" width="600" height="800" loading="lazy" alt="" data-i18n-alt="a7"></li>
+      <li><span class="zone-name" data-i18n="z5">The heart of the forest</span><img src="/img/pag-42-portal.webp" width="600" height="800" loading="lazy" alt="" data-i18n-alt="a8"></li>
+    </ol>
+  </section>
+
+  <section class="cast" aria-labelledby="cast-title">
+    <h2 id="cast-title" data-i18n="cast_title">Who lives here</h2>
+    <div class="cast-row">
+      <figure>
+        <img src="/img/personaje-sabio.webp" width="380" height="600" loading="lazy" alt="El Sabio, an old jellyfish spirit with a beard of vines and a long robe">
+        <figcaption><strong>El Sabio</strong><span data-i18n="sabio">Guards the forest and knows every story in it.</span></figcaption>
+      </figure>
+      <figure class="cast-main">
+        <img src="/img/personaje-medu.webp" width="280" height="600" loading="lazy" alt="Medu, a jellyfish spirit with a bell crown of a mushroom and a four-leaf clover">
+        <figcaption><strong>Medu</strong><span data-i18n="medu">The spirit of the Bosque Medusa. She never touches the ground.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="/img/personaje-lumo.webp" width="280" height="600" loading="lazy" alt="Lumo, a young jellyfish boy carrying a lantern and a satchel">
+        <figcaption><strong>Lumo</strong><span data-i18n="lumo">A little explorer who never goes anywhere without his lantern.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="free" id="gratis" aria-labelledby="free-title">
+    <div class="free-card">
+      <img class="free-thumb" src="/img/colorea-32.png" width="900" height="1200" loading="lazy" alt="Preview of the free page: Medu releasing jellyfish lanterns">
+      <div class="free-copy">
+        <h2 id="free-title" data-i18n="free_title">Print a free page</h2>
+        <p data-i18n="free_text">Leave your email and download the lanterns page as a printable PDF, letter size. We will also tell you the day the book lands on Amazon.</p>
+        <form id="form-gratis" novalidate>
+          <label for="correo" data-i18n="email_label">Your email</label>
+          <div class="field-row">
+            <input id="correo" name="email" type="email" autocomplete="email" required placeholder="you@email.com" data-i18n-ph="email_ph">
+            <button class="btn" type="submit" data-i18n="free_btn">Send me the page</button>
+          </div>
+          <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+        </form>
+        <a class="btn download" id="link-pdf" href="/descargas/bosque-medusa-pagina-gratis.pdf" download hidden data-i18n="download">Download the PDF</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bottom">
+  <p>© 2026 Bosque Medusa · <span data-i18n="footer">Original illustrations. Made in Chihuahua, México.</span></p>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
