@@ -13,6 +13,7 @@
       palette_label: "Colors", undo: "Undo", reset: "Start over", save: "Save my page",
       inside_title: "A walk through the forest",
       inside_text: "The book follows Medu through five places, from the entrance of the forest to its ancient heart.",
+      hero_alt: "The Bosque Medusa coloring book: the cover, and an open copy with a blank back page and the page of Medu and the turtle half colored with markers.",
       z1: "The entrance", z2: "The palm oasis", z3: "The mushroom kingdom", z4: "The forest at night", z5: "The heart of the forest",
       a1: "Medu with a giant turtle in the palm oasis",
       a2: "Medu meeting Lumo for the first time",
@@ -46,6 +47,7 @@
       palette_label: "Colores", undo: "Deshacer", reset: "Empezar de nuevo", save: "Guardar mi página",
       inside_title: "Un paseo por el bosque",
       inside_text: "El libro sigue a Medu por cinco lugares, desde la entrada del bosque hasta su antiguo corazón.",
+      hero_alt: "El libro Bosque Medusa: la portada y un ejemplar abierto con la hoja de atrás en blanco y la página de Medu con la tortuga a medio colorear.",
       z1: "La entrada", z2: "El oasis de las palmeras", z3: "El reino de los hongos", z4: "El bosque de noche", z5: "El corazón del bosque",
       a1: "Medu con una tortuga gigante en el oasis de las palmeras",
       a2: "Medu conoce a Lumo por primera vez",
@@ -86,6 +88,7 @@
     document.title = t.title;
     document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (t[k]) el.textContent = t[k]; });
     document.querySelectorAll("[data-i18n-alt]").forEach(el => { const k = el.dataset.i18nAlt; if (t[k]) el.alt = t[k]; });
+    document.querySelectorAll("[data-src-es]").forEach(el => { if (!el.dataset.srcEn) el.dataset.srcEn = el.getAttribute("src"); el.src = l === "es" ? el.dataset.srcEs : el.dataset.srcEn; });
     document.querySelectorAll("[data-i18n-ph]").forEach(el => { const k = el.dataset.i18nPh; if (t[k]) el.placeholder = t[k]; });
     document.querySelectorAll("[data-i18n-aria]").forEach(el => { const k = el.dataset.i18nAria; if (t[k]) el.setAttribute("aria-label", t[k]); });
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
