@@ -20,5 +20,5 @@ Sitio de la marca propia de libros para colorear de Sebas (Amazon KDP). Medu, El
 
 ## Pendiente
 - Botón de Amazon cuando el libro esté publicado (hoy dice "muy pronto").
-- Rehacer `og.jpg` con la imagen nueva (hoy usa la Medu vieja) y pasar el depurador de Facebook.
+- Pasar el depurador de Facebook (og.jpg ya es la foto del libro, 11 dic).
 - Más adelante: correo de aviso a la lista cuando salga el libro.
