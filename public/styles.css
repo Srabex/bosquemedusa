@@ -45,7 +45,7 @@ a { color: inherit; }
 /* Header */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 4vw, 3rem); }
 .brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; font: italic 800 1.45rem/1 var(--serif); }
-.brand-icon { width: 2.4rem; height: 2.4rem; border-radius: 0.6rem; display: block; }
+.brand-icon { height: 3.6rem; width: auto; display: block; }
 .top-nav { display: flex; align-items: center; gap: .8rem; }
 .lang { display: flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; }
 .lang button { font: 700 .9rem/1 var(--sans); background: transparent; color: var(--ink); border: 0; padding: .5em .8em; cursor: pointer; }
