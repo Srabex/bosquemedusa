@@ -22,3 +22,6 @@ Sitio de la marca propia de libros para colorear de Sebas (Amazon KDP). Medu, El
 - Botón de Amazon cuando el libro esté publicado (hoy dice "muy pronto").
 - Pasar el depurador de Facebook (og.jpg ya es la foto del libro, 11 dic).
 - Más adelante: correo de aviso a la lista cuando salga el libro.
+
+## Compartir en español
+- `bosquemedusa.com/?lang=es`: el Worker cambia con HTMLRewriter `lang`, `<title>`, descripción y las etiquetas og/twitter (imagen `og-es.jpg`, fuente `diseno/og-es.html`). Por eso `run_worker_first` incluye `/` y `/index.html`. La liga normal queda en inglés (`og.jpg`).

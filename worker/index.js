@@ -92,6 +92,29 @@ export default {
       return Response.json({ ok: true, enviado });
     }
 
+    // Vista previa en español para compartir (WhatsApp, Facebook): bosquemedusa.com/?lang=es
+    if ((url.pathname === "/" || url.pathname === "/index.html") && url.searchParams.get("lang") === "es") {
+      const res = await env.ASSETS.fetch(new Request(new URL("/", url), request));
+      const meta = {
+        "og:title": "Bosque Medusa · Libro para colorear",
+        "og:description": "Entra al bosque de las medusas. Colorea una página gratis ahora mismo.",
+        "og:image": SITIO + "/og-es.jpg",
+        "og:image:alt": "El libro para colorear Bosque Medusa con una página a medio colorear con plumones",
+        "og:url": SITIO + "/?lang=es",
+        "og:locale": "es_MX",
+        "twitter:image": SITIO + "/og-es.jpg",
+        "description": "Libro para colorear original con 45 ilustraciones: Medu, el espíritu medusa, hongos gigantes, un oasis de palmeras y un bosque lleno de magia. Colorea una página gratis hoy.",
+      };
+      return new HTMLRewriter()
+        .on("html", { element(e) { e.setAttribute("lang", "es"); } })
+        .on("title", { element(e) { e.setInnerContent("Bosque Medusa · Libro para colorear del bosque mágico de las medusas"); } })
+        .on("meta", { element(e) {
+          const k = e.getAttribute("property") || e.getAttribute("name");
+          if (k && meta[k]) e.setAttribute("content", meta[k]);
+        } })
+        .transform(res);
+    }
+
     return env.ASSETS.fetch(request);
   }
 };
