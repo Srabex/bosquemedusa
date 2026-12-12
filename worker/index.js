@@ -6,7 +6,7 @@
 
 const SITIO = "https://bosquemedusa.com";
 const PDF = SITIO + "/descargas/bosque-medusa-pagina-gratis.pdf";
-const REMITENTE = "Bosque Medusa <hola@bosquemedusa.com>";
+const REMITENTE = "Bosque Medusa <medu@bosquemedusa.com>";
 
 const CORREO = {
   en: {
@@ -48,7 +48,7 @@ async function enviarPagina(env, email, lang) {
     body: JSON.stringify({
       from: REMITENTE,
       to: [email],
-      reply_to: "hola@bosquemedusa.com",
+      reply_to: "medu@bosquemedusa.com",
       subject: t.asunto,
       html: htmlCorreo(t),
       text: `${t.titulo}\n\n${t.texto}\n\n${t.boton}: ${PDF}\n\n${t.aviso}\n\n${t.firma} · ${SITIO}`,
