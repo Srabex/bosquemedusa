@@ -7,7 +7,6 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
-  // Cuando exista la base D1 "bosquemedusa", descomentar y poner su ID:
-  // "d1_databases": [{ "binding": "DB", "database_name": "bosquemedusa", "database_id": "PONER-ID" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "bosquemedusa", "database_id": "dc947970-33f1-4f11-9844-7e931cf9acc5" }],
   "previews": {}
 }
