@@ -28,9 +28,10 @@
       medu: "The spirit of the Bosque Medusa. She never touches the ground.",
       lumo: "A little explorer who never goes anywhere without his lantern.",
       free_title: "Print a free page",
-      free_text: "Leave your email and download the lanterns page as a printable PDF, letter size. We will also tell you the day the book lands on Amazon.",
-      email_label: "Your email", email_ph: "you@email.com", free_btn: "Get the free page",
+      free_text: "Leave your email and get the lanterns page as a printable PDF, letter size. We will also tell you the day the book lands on Amazon.",
+      email_label: "Your email", email_ph: "you@email.com", free_btn: "Get my free page",
       download: "Download the PDF",
+      ok_mail: "Done! We just sent it to your email (check spam or promotions just in case). You can also download it right here.",
       ok: "Done! Download your page here. We'll email you when the book is on Amazon.", bad_email: "Check your email address: it needs an @ and a domain, like name@gmail.com.",
       footer: "Original illustrations. Made in Chihuahua, México.",
       title: "Bosque Medusa · A Magical Jellyfish Forest Coloring Book",
@@ -62,9 +63,10 @@
       medu: "El espíritu del Bosque Medusa. Nunca toca el suelo.",
       lumo: "Un pequeño explorador que no va a ningún lado sin su linterna.",
       free_title: "Imprime una página gratis",
-      free_text: "Deja tu correo y descarga la página de las linternas en PDF tamaño carta, lista para imprimir. También te avisamos el día que el libro llegue a Amazon.",
-      email_label: "Tu correo", email_ph: "tu@correo.com", free_btn: "Descargar la página",
+      free_text: "Deja tu correo y recibe la página de las linternas en PDF tamaño carta, lista para imprimir. También te avisamos el día que el libro llegue a Amazon.",
+      email_label: "Tu correo", email_ph: "tu@correo.com", free_btn: "Quiero mi página gratis",
       download: "Descargar el PDF",
+      ok_mail: "¡Listo! Te la acabamos de mandar a tu correo (revisa spam o promociones por si acaso). También puedes descargarla aquí.",
       ok: "¡Listo! Descarga tu página aquí. Te escribimos cuando el libro esté en Amazon.", bad_email: "Revisa tu correo: necesita una @ y un dominio, como nombre@gmail.com.",
       footer: "Ilustraciones originales. Hecho en Chihuahua, México.",
       title: "Bosque Medusa · Libro para colorear del bosque mágico de las medusas",
@@ -226,10 +228,12 @@
       msg.textContent = T[lang].bad_email; msg.className = "form-msg error"; form.email.focus(); return;
     }
     msg.className = "form-msg";
+    let enviado = false;
     try {
-      await fetch("/api/suscribir", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, lang }) });
+      const r = await fetch("/api/suscribir", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, lang }) });
+      enviado = !!(await r.json()).enviado;
     } catch { /* si falla el registro, igual entregamos la página */ }
-    msg.textContent = T[lang].ok;
+    msg.textContent = enviado ? T[lang].ok_mail : T[lang].ok;
     link.hidden = false;
     link.focus();
   });
