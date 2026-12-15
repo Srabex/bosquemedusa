@@ -20,6 +20,10 @@ Sitio de la marca propia de libros para colorear de Sebas (Amazon KDP). Medu, El
 ## Estado (11 dic 2026)
 - En vivo en bosquemedusa.com (+ www → 301 al principal), D1 conectada y guardando correos, envío por Resend probado.
 
+## Pinterest
+- Cuenta de empresa @bosquemedusa (medu@bosquemedusa.com), tipo Editorial.
+- Dominio verificado el 15 dic 2026 con la meta `p:domain_verify` en public/index.html. No borrarla.
+
 ## Pendiente
 - Botón de Amazon cuando el libro esté publicado (hoy dice "muy pronto").
 - Pasar el depurador de Facebook (og.jpg ya es la foto del libro, 11 dic).
