@@ -17,6 +17,7 @@ const CORREO = {
     aviso: "Liked it? The whole book, with 45 pages, is on Amazon:",
     libro: "https://www.amazon.com/dp/B0HWMW3QVH",
     libroTxt: "See Bosque Medusa on Amazon",
+    nota: "",
     firma: "Bosque Medusa",
   },
   es: {
@@ -27,6 +28,7 @@ const CORREO = {
     aviso: "¿Te gustó? El libro completo, con 45 páginas, ya está en Amazon:",
     libro: "https://www.amazon.com/-/es/dp/B0HWMNQJ7B",
     libroTxt: "Ver Bosque Medusa en Amazon",
+    nota: "¿Estás en Latinoamérica? Se compra en Amazon Estados Unidos y llega a tu país (el envío se paga aparte). En México, ábrelo en el navegador o cambia tu app de Amazon a Estados Unidos.",
     firma: "Bosque Medusa",
   },
 };
@@ -40,6 +42,7 @@ function htmlCorreo(t) {
 <tr><td style="font-size:16px;line-height:1.6;padding-bottom:24px">${t.texto}</td></tr>
 <tr><td style="padding-bottom:28px"><a href="${PDF}" style="display:inline-block;background:#221F33;color:#FFFEFB;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;font-size:16px;padding:14px 26px;border-radius:999px">${t.boton}</a></td></tr>
 <tr><td style="font-size:14px;line-height:1.6;color:#5A5670;padding-bottom:8px">${t.aviso} <a href="${t.libro}" style="color:#2B8C8C">${t.libroTxt}</a></td></tr>
+${t.nota ? `<tr><td style="font-size:13px;line-height:1.6;color:#5A5670;padding-bottom:8px">${t.nota}</td></tr>` : ""}
 <tr><td style="font-size:14px;color:#5A5670">${t.firma} · <a href="${SITIO}" style="color:#2B8C8C">bosquemedusa.com</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -55,7 +58,7 @@ async function enviarPagina(env, email, lang) {
       reply_to: "medu@bosquemedusa.com",
       subject: t.asunto,
       html: htmlCorreo(t),
-      text: `${t.titulo}\n\n${t.texto}\n\n${t.boton}: ${PDF}\n\n${t.aviso} ${t.libro}\n\n${t.firma} · ${SITIO}`,
+      text: `${t.titulo}\n\n${t.texto}\n\n${t.boton}: ${PDF}\n\n${t.aviso} ${t.libro}${t.nota ? "\n\n" + t.nota : ""}\n\n${t.firma} · ${SITIO}`,
     }),
   });
   if (!r.ok) console.log("Resend error", r.status, await r.text());
