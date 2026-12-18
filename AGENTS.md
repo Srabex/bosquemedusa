@@ -29,6 +29,7 @@ Sitio de la marca propia de libros para colorear de Sebas (Amazon KDP). Medu, El
 - Botones de compra (nav, hero y abajo de la galería) con `data-href-es`: `app.js` cambia la liga según el idioma y el Worker la reescribe en `?lang=es` (HTMLRewriter `a[data-href-es]`).
 - og y descripción mencionan "ya en Amazon, 9.99 USD"; JSON-LD `Book` con las dos ediciones. Depurador de Facebook pasado en EN y ES el 17 dic.
 - El correo de bienvenida de la página gratis ya termina con la liga al libro según idioma.
+- Nota para Latinoamérica (solo ES, `hero_mx` en app.js y `nota` en el correo de bienvenida): llega desde Amazon EE. UU. con envío aparte; en México abrir en el navegador o cambiar la app a Estados Unidos (Configuración → País e idioma). KDP no vende impresos en amazon.com.mx.
 - Correo de lanzamiento: Resend → Broadcasts "Lanzamiento De Libro", segmento General (4 contactos, todos ES), enviado el 17 dic. Diseño en `diseno/correo-lanzamiento-es.html` (pegado como HTML en el editor de Resend; lleva `{{{RESEND_UNSUBSCRIBE_URL}}}`). Resend marca la liga de Amazon como "rota" (503): es falso, Amazon bloquea robots.
 - Siguientes avisos: agregar contactos nuevos al segmento General (Audience → Add contacts) y duplicar el broadcast.
 
