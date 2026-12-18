@@ -24,10 +24,16 @@ Sitio de la marca propia de libros para colorear de Sebas (Amazon KDP). Medu, El
 - Cuenta de empresa @bosquemedusa (medu@bosquemedusa.com), tipo Editorial.
 - Dominio verificado el 15 dic 2026 con la meta `p:domain_verify` en public/index.html. No borrarla.
 
+## Lanzamiento (17 dic 2026)
+- Libro 1 a la venta en Amazon.com, pasta blanda 9.99 USD: EN https://www.amazon.com/dp/B0HWMW3QVH (ISBN 9798153010113) · ES https://www.amazon.com/-/es/dp/B0HWMNQJ7B (ISBN 9798153013114).
+- Botones de compra (nav, hero y abajo de la galería) con `data-href-es`: `app.js` cambia la liga según el idioma y el Worker la reescribe en `?lang=es` (HTMLRewriter `a[data-href-es]`).
+- og y descripción mencionan "ya en Amazon, 9.99 USD"; JSON-LD `Book` con las dos ediciones. Depurador de Facebook pasado en EN y ES el 17 dic.
+- El correo de bienvenida de la página gratis ya termina con la liga al libro según idioma.
+- Correo de lanzamiento: Resend → Broadcasts "Lanzamiento De Libro", segmento General (4 contactos, todos ES), enviado el 17 dic. Diseño en `diseno/correo-lanzamiento-es.html` (pegado como HTML en el editor de Resend; lleva `{{{RESEND_UNSUBSCRIBE_URL}}}`). Resend marca la liga de Amazon como "rota" (503): es falso, Amazon bloquea robots.
+- Siguientes avisos: agregar contactos nuevos al segmento General (Audience → Add contacts) y duplicar el broadcast.
+
 ## Pendiente
-- Botón de Amazon cuando el libro esté publicado (hoy dice "muy pronto").
-- Pasar el depurador de Facebook (og.jpg ya es la foto del libro, 11 dic).
-- Más adelante: correo de aviso a la lista cuando salga el libro.
+- Nada técnico por ahora.
 
 ## Compartir en español
 - `bosquemedusa.com/?lang=es`: el Worker cambia con HTMLRewriter `lang`, `<title>`, descripción y las etiquetas og/twitter (imagen `og-es.jpg`, fuente `diseno/og-es.html`). Por eso `run_worker_first` incluye `/` y `/index.html`. La liga normal queda en inglés (`og.jpg`).
