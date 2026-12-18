@@ -46,7 +46,7 @@
       hero_detail: "45 ilustraciones originales, una por hoja e impresas de un solo lado para que tus plumones nunca arruinen el siguiente dibujo.",
       hero_buy: "Cómpralo en Amazon", hero_free: "Descarga una página gratis", hero_note: "Pasta blanda, tamaño carta, 9.99 USD en Amazon.com.", hero_try: "O colorea una página aquí mismo.",
       inside_buy: "Llévate el libro completo en Amazon",
-      hero_mx: "Llega a Latinoamérica desde Amazon Estados Unidos (el envío se paga aparte). En México, ábrelo en el navegador o cambia tu app de Amazon a Estados Unidos.",
+      hero_mx: "Llega a Latinoamérica desde Amazon Estados Unidos (el envío se paga aparte). En México, ábrelo en el navegador o cambia tu app de Amazon a Estados Unidos (Configuración → País e idioma).",
       try_title: "Colorea una página aquí mismo",
       try_text: "Elige un color y toca cualquier espacio del dibujo. Es la página 32 del libro: Medu suelta la última linterna de medusa.",
       palette_label: "Colores", undo: "Deshacer", reset: "Empezar de nuevo", save: "Guardar mi página",

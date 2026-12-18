@@ -28,7 +28,7 @@ const CORREO = {
     aviso: "¿Te gustó? El libro completo, con 45 páginas, ya está en Amazon:",
     libro: "https://www.amazon.com/-/es/dp/B0HWMNQJ7B",
     libroTxt: "Ver Bosque Medusa en Amazon",
-    nota: "Llega a Latinoamérica desde Amazon Estados Unidos (el envío se paga aparte). En México, ábrelo en el navegador o cambia tu app de Amazon a Estados Unidos.",
+    nota: "Llega a Latinoamérica desde Amazon Estados Unidos (el envío se paga aparte). En México, ábrelo en el navegador o cambia tu app de Amazon a Estados Unidos (Configuración → País e idioma).",
     firma: "Bosque Medusa",
   },
 };
