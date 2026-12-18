@@ -14,7 +14,9 @@ const CORREO = {
     titulo: "Here is your page",
     texto: "Thank you for visiting the forest. This is page 32 of the book: Medu releasing the last jellyfish lantern. Print it on letter-size paper and color it however you like.",
     boton: "Download the page (PDF)",
-    aviso: "We will write to you again only when the book is available on Amazon.",
+    aviso: "Liked it? The whole book, with 45 pages, is on Amazon:",
+    libro: "https://www.amazon.com/dp/B0HWMW3QVH",
+    libroTxt: "See Bosque Medusa on Amazon",
     firma: "Bosque Medusa",
   },
   es: {
@@ -22,7 +24,9 @@ const CORREO = {
     titulo: "Aquí está tu página",
     texto: "Gracias por visitar el bosque. Es la página 32 del libro: Medu soltando la última linterna de medusa. Imprímela en hoja tamaño carta y coloréala como quieras.",
     boton: "Descargar la página (PDF)",
-    aviso: "Solo te volveremos a escribir cuando el libro esté disponible en Amazon.",
+    aviso: "¿Te gustó? El libro completo, con 45 páginas, ya está en Amazon:",
+    libro: "https://www.amazon.com/-/es/dp/B0HWMNQJ7B",
+    libroTxt: "Ver Bosque Medusa en Amazon",
     firma: "Bosque Medusa",
   },
 };
@@ -35,7 +39,7 @@ function htmlCorreo(t) {
 <tr><td style="font-size:22px;padding-bottom:12px">${t.titulo}</td></tr>
 <tr><td style="font-size:16px;line-height:1.6;padding-bottom:24px">${t.texto}</td></tr>
 <tr><td style="padding-bottom:28px"><a href="${PDF}" style="display:inline-block;background:#221F33;color:#FFFEFB;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;font-size:16px;padding:14px 26px;border-radius:999px">${t.boton}</a></td></tr>
-<tr><td style="font-size:14px;line-height:1.6;color:#5A5670;padding-bottom:8px">${t.aviso}</td></tr>
+<tr><td style="font-size:14px;line-height:1.6;color:#5A5670;padding-bottom:8px">${t.aviso} <a href="${t.libro}" style="color:#2B8C8C">${t.libroTxt}</a></td></tr>
 <tr><td style="font-size:14px;color:#5A5670">${t.firma} · <a href="${SITIO}" style="color:#2B8C8C">bosquemedusa.com</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -51,7 +55,7 @@ async function enviarPagina(env, email, lang) {
       reply_to: "medu@bosquemedusa.com",
       subject: t.asunto,
       html: htmlCorreo(t),
-      text: `${t.titulo}\n\n${t.texto}\n\n${t.boton}: ${PDF}\n\n${t.aviso}\n\n${t.firma} · ${SITIO}`,
+      text: `${t.titulo}\n\n${t.texto}\n\n${t.boton}: ${PDF}\n\n${t.aviso} ${t.libro}\n\n${t.firma} · ${SITIO}`,
     }),
   });
   if (!r.ok) console.log("Resend error", r.status, await r.text());
@@ -130,18 +134,20 @@ export default {
     if ((url.pathname === "/" || url.pathname === "/index.html") && url.searchParams.get("lang") === "es") {
       const res = await env.ASSETS.fetch(new Request(new URL("/", url), request));
       const meta = {
-        "og:title": "Bosque Medusa · Libro para colorear",
-        "og:description": "Entra al bosque de las medusas. Colorea una página gratis ahora mismo.",
+        "og:title": "Bosque Medusa · Libro para colorear, ya en Amazon",
+        "og:description": "45 páginas originales de un bosque donde flotan las medusas. Pasta blanda en Amazon, 9.99 USD. Colorea una página gratis ahora mismo.",
         "og:image": SITIO + "/og-es.jpg",
         "og:image:alt": "El libro para colorear Bosque Medusa con una página a medio colorear con plumones",
         "og:url": SITIO + "/?lang=es",
         "og:locale": "es_MX",
         "twitter:image": SITIO + "/og-es.jpg",
-        "description": "Libro para colorear original con 45 ilustraciones: Medu, el espíritu medusa, hongos gigantes, un oasis de palmeras y un bosque lleno de magia. Colorea una página gratis hoy.",
+        "description": "Libro para colorear original con 45 ilustraciones: Medu, el espíritu medusa, hongos gigantes, un oasis de palmeras y un bosque lleno de magia. Pasta blanda en Amazon, 9.99 USD. Colorea una página gratis hoy.",
       };
       return new HTMLRewriter()
         .on("html", { element(e) { e.setAttribute("lang", "es"); } })
         .on("title", { element(e) { e.setInnerContent("Bosque Medusa · Libro para colorear del bosque mágico de las medusas"); } })
+        // Botones de compra: el libro en español
+        .on("a[data-href-es]", { element(e) { e.setAttribute("href", e.getAttribute("data-href-es")); } })
         .on("meta", { element(e) {
           const k = e.getAttribute("property") || e.getAttribute("name");
           if (k && meta[k]) e.setAttribute("content", meta[k]);

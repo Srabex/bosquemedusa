@@ -4,10 +4,11 @@
   // ---------- Idioma ----------
   const T = {
     en: {
-      skip: "Skip to content", nav_free: "Free page",
+      skip: "Skip to content", nav_free: "Free page", nav_buy: "Buy the book",
       hero_lead: "A coloring book about a forest where jellyfish float between giant mushrooms, palm trees and fireflies.",
       hero_detail: "45 original illustrations, one per page, printed on one side so your markers never ruin the next drawing.",
-      hero_try: "Color a page here", hero_free: "Get a free printable page", hero_soon: "Book 1 arrives on Amazon soon.",
+      hero_buy: "Buy it on Amazon", hero_free: "Get a free printable page", hero_note: "Paperback, 8.5 x 11 in, 9.99 USD on Amazon.com.", hero_try: "Or color a page right here.",
+      inside_buy: "Get the whole book on Amazon",
       try_title: "Color a page right here",
       try_text: "Pick a color and tap any space in the drawing. This is page 32 of the book: Medu releasing the last jellyfish lantern.",
       palette_label: "Colors", undo: "Undo", reset: "Start over", save: "Save my page",
@@ -28,21 +29,22 @@
       medu: "The spirit of the Bosque Medusa. She never touches the ground.",
       lumo: "A little explorer who never goes anywhere without his lantern.",
       free_title: "Print a free page",
-      free_text: "Leave your email and get the lanterns page as a printable PDF, letter size. We will also tell you the day the book lands on Amazon.",
+      free_text: "Leave your email and get the lanterns page as a printable PDF, letter size. We will also let you know when a new book comes out.",
       email_label: "Your email", email_ph: "you@email.com", free_btn: "Get my free page",
       download: "Download the PDF",
       ok_mail: "Done! We just sent it to your email (check spam or promotions just in case). You can also download it right here.",
-      ok: "Done! Download your page here. We'll email you when the book is on Amazon.", bad_email: "Check your email address: it needs an @ and a domain, like name@gmail.com.",
+      ok: "Done! Download your page here.", bad_email: "Check your email address: it needs an @ and a domain, like name@gmail.com.",
       footer: "Original illustrations. Made in Chihuahua, México.",
       title: "Bosque Medusa · A Magical Jellyfish Forest Coloring Book",
       file: "bosque-medusa-my-page.png",
       colors: ["Jellyfish aqua", "Lavender", "Moss green", "Blush pink", "Sunlight", "Night blue", "Coral", "Peach skin", "Eraser"]
     },
     es: {
-      skip: "Ir al contenido", nav_free: "Página gratis",
+      skip: "Ir al contenido", nav_free: "Página gratis", nav_buy: "Comprar el libro",
       hero_lead: "Un libro para colorear sobre un bosque donde las medusas flotan entre hongos gigantes, palmeras y luciérnagas.",
       hero_detail: "45 ilustraciones originales, una por hoja e impresas de un solo lado para que tus plumones nunca arruinen el siguiente dibujo.",
-      hero_try: "Colorea una página aquí", hero_free: "Descarga una página gratis", hero_soon: "El Libro 1 llega muy pronto a Amazon.",
+      hero_buy: "Cómpralo en Amazon", hero_free: "Descarga una página gratis", hero_note: "Pasta blanda, tamaño carta, 9.99 USD en Amazon.com.", hero_try: "O colorea una página aquí mismo.",
+      inside_buy: "Llévate el libro completo en Amazon",
       try_title: "Colorea una página aquí mismo",
       try_text: "Elige un color y toca cualquier espacio del dibujo. Es la página 32 del libro: Medu suelta la última linterna de medusa.",
       palette_label: "Colores", undo: "Deshacer", reset: "Empezar de nuevo", save: "Guardar mi página",
@@ -63,11 +65,11 @@
       medu: "El espíritu del Bosque Medusa. Nunca toca el suelo.",
       lumo: "Un pequeño explorador que no va a ningún lado sin su linterna.",
       free_title: "Imprime una página gratis",
-      free_text: "Deja tu correo y recibe la página de las linternas en PDF tamaño carta, lista para imprimir. También te avisamos el día que el libro llegue a Amazon.",
+      free_text: "Deja tu correo y recibe la página de las linternas en PDF tamaño carta, lista para imprimir. También te avisamos cuando salga un libro nuevo.",
       email_label: "Tu correo", email_ph: "tu@correo.com", free_btn: "Quiero mi página gratis",
       download: "Descargar el PDF",
       ok_mail: "¡Listo! Te la acabamos de mandar a tu correo (revisa spam o promociones por si acaso). También puedes descargarla aquí.",
-      ok: "¡Listo! Descarga tu página aquí. Te escribimos cuando el libro esté en Amazon.", bad_email: "Revisa tu correo: necesita una @ y un dominio, como nombre@gmail.com.",
+      ok: "¡Listo! Descarga tu página aquí.", bad_email: "Revisa tu correo: necesita una @ y un dominio, como nombre@gmail.com.",
       footer: "Ilustraciones originales. Hecho en Chihuahua, México.",
       title: "Bosque Medusa · Libro para colorear del bosque mágico de las medusas",
       file: "bosque-medusa-mi-pagina.png",
@@ -91,6 +93,7 @@
     document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (t[k]) el.textContent = t[k]; });
     document.querySelectorAll("[data-i18n-alt]").forEach(el => { const k = el.dataset.i18nAlt; if (t[k]) el.alt = t[k]; });
     document.querySelectorAll("[data-src-es]").forEach(el => { if (!el.dataset.srcEn) el.dataset.srcEn = el.getAttribute("src"); el.src = l === "es" ? el.dataset.srcEs : el.dataset.srcEn; });
+    document.querySelectorAll("[data-href-es]").forEach(el => { if (!el.dataset.hrefEn) el.dataset.hrefEn = el.getAttribute("href"); el.href = l === "es" ? el.dataset.hrefEs : el.dataset.hrefEn; });
     document.querySelectorAll("[data-i18n-ph]").forEach(el => { const k = el.dataset.i18nPh; if (t[k]) el.placeholder = t[k]; });
     document.querySelectorAll("[data-i18n-aria]").forEach(el => { const k = el.dataset.i18nAria; if (t[k]) el.setAttribute("aria-label", t[k]); });
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
